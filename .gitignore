@@ -1,0 +1,28 @@
+# Local Python environment
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded model binary - re-download via the README curl command instead
+# of committing a ~4MB binary file to git.
+models/*.task
+
+# Personal data - NEVER commit these to a public repo.
+# profiles/ and sessions/ contain calibration data derived from a real
+# person's face (iris-offset patterns, head-pose ranges) and raw per-frame
+# gaze coordinates. This tool's entire premise is that this kind of data
+# should stay local and never leak - publishing it here would contradict
+# that directly. demo_output/ regenerates from demo_synthetic.py and never
+# needs to be committed either.
+profiles/
+sessions/
+demo_output/
+
+# Personal test stimulus (a screenshot of one specific person's own site) -
+# not sensitive, just not a generic demo asset worth publishing. The public
+# stimulus_attention_v2.png + aois_attention_v2.json ARE meant to be
+# committed - they're the actual reusable demo material.
+stimulus.png
+
+.DS_Store

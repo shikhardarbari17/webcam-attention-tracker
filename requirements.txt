@@ -1,0 +1,22 @@
+# Pinned to the exact versions the unit test suite (34 tests) and the
+# synthetic end-to-end demo were run against on Linux / Python 3.12.
+# mediapipe 0.10.33 was verified to IMPORT and select the Tasks API with
+# numpy 2.4.4; actual webcam landmarking was not exercised in that
+# environment (no camera). See README "What was verified" section.
+#
+# Platform notes:
+# - mediapipe 0.10.33 ships wheels for macOS arm64 (Apple Silicon),
+#   Linux x86_64, and Windows x86_64. No Intel-mac wheel.
+# - mediapipe >= 0.10.33 has REMOVED the legacy `mp.solutions` API, so the
+#   FaceLandmarker model file is required. tracker.py prints exact download
+#   instructions on first run, or see README.
+# - opencv-contrib-python is what mediapipe itself depends on. Do not also
+#   install opencv-python or opencv-python-headless in the same environment.
+
+mediapipe==0.10.33
+numpy==2.4.4
+opencv-contrib-python==4.13.0.92
+scikit-learn==1.8.0
+pandas==3.0.2
+matplotlib==3.10.8
+pytest==9.1.1
